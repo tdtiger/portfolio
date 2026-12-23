@@ -81,21 +81,50 @@ h2{
     border: 1px solid #e5e5e5;
     border-radius: 14px;
     padding: 16px;
-    transition: all 0.2s ease;
     cursor: pointer;
     display: block;
     text-decoration: none;
     color: inherit;
+    box-shadow: 
+        0 1px 3px rgb(0 0 0 / 8%),
+        0 4px 10px rgb(0 0 0 / 6%);
 }
 
-.card:hover{
-    background: #fafafa;
-    border-color: #ddd;
-    transform: translateY(-2px);
+a.card[href]{
+    transition:
+        transform 180ms ease-out,
+        box-shadow 180ms ease-out,
+        border-color 180ms ease-out;
+}
+
+a.card[href]:hover, a.card[href]:focus-visible{
+    transform: translateY(-6px);
+    border-color: #ccc;
+    box-shadow:
+        0 3px 6px(0 0 0 / 8%),
+        0 14px 26px rgb(0 0 0 / 16%);
+}
+
+a.card:hover{
+    position: relative;
+}
+
+@media(prefers-reduced-motion: reduce){
+    a.card[href]{
+        transition: none;
+    }
+
+    a.card[href]:hover, a.card[href]:focus-visible{
+        transform: none;
+    }
+
+    a.card[href]:hover::after{
+        content: none;
+    }
 }
 
 .card-image{
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .card h3{
