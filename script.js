@@ -1,6 +1,23 @@
 const navLinks = document.querySelectorAll(".site-nav-links a");
-
 const sections = document.querySelectorAll(".section h2[id]");
+const worksDialog = document.getElementById("worksDialog");
+const openWorks = document.getElementById("openWorks");
+const closeWorks = document.getElementById("closeWorks");
+
+openWorks.addEventListener("click", () => {
+    worksDialog.showModal();
+});
+
+closeWorks.addEventListener("click", () => {
+    worksDialog.close();
+});
+
+worksDialog.addEventListener("click", (event) => {
+    const rect = worksDialog.getBoundingClientRect();
+    if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom){
+        worksDialog.close();
+    }
+});
 
 function updateNavigation(){
     let current = "";
