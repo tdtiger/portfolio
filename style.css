@@ -284,7 +284,7 @@ a.card:hover{
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
-    color: apx solid #ddd;
+    color: 2px solid #ddd;
 }
 
 .status.pass{
@@ -301,8 +301,9 @@ a.card:hover{
 
 /* Works More */
 .works-more{
-    margin-top: 48px;
-    text-align: center;
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .works-more button{
